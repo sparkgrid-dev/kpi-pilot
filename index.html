@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#062a33">
+    <title>KPI Pilot AI | Know which KPIs need you today</title>
+    <meta name="description" content="KPI Pilot turns your team's Excel sheets into a live KPI scorecard, flags what is slipping and explains why in plain English. Built for UAE companies of 10 to 100 people. Book a free demo.">
+    <link rel="stylesheet" href="assets/landing.css?v=land7">
+    <script src="assets/landing-init.js?v=land7"></script>
+    <script src="assets/landing.js?v=land7" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav" id="top">
+      <div class="nav-inner">
+        <a class="brand" href="./" aria-label="KPI Pilot AI home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-name">kpi pilot<b>AI</b></span>
+        </a>
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#tour">Tour</a>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#security">Security</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" href="#book">Book a demo</a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="#tour">Tour</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#security">Security</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#book">Book a demo</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span>Made for UAE teams of 10 to 100 people</p>
+            <h1 id="hero-title">Know which KPIs need you <span class="grad-text">this morning.</span></h1>
+            <p class="hero-sub">KPI Pilot turns your team's Excel sheets into a live scorecard, flags what is slipping before month end, and explains why in plain English.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary btn-lg" href="#book">Book a free demo
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+              <a class="btn btn-ghost btn-lg" href="#demo">Play with the live demo</a>
+            </div>
+            <ul class="hero-proof">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>30-minute demo with your own data</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Your data walled off from other companies</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Works with your Excel file</li>
+            </ul>
+          </div>
+
+          <!-- Interactive mini dashboard -->
+          <div class="demo-wrap" id="demo">
+            <div class="demo tilt" data-tilt="4" role="region" aria-label="Interactive KPI Pilot demo with made-up sample data">
+              <div class="demo-top">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="demo-title">Northstar Demo <small>sample data</small></span>
+                <span class="demo-live"><span class="pulse-dot" aria-hidden="true"></span>Live demo</span>
+              </div>
+              <div class="demo-tabs" role="tablist" aria-label="Department">
+                <button role="tab" aria-selected="true" data-dept="sales" type="button">Sales</button>
+                <button role="tab" aria-selected="false" data-dept="ops" type="button">Operations</button>
+                <button role="tab" aria-selected="false" data-dept="care" type="button">Customer care</button>
+              </div>
+              <div class="demo-kpis" id="demo-kpis" aria-live="polite">
+                <!-- filled by landing.js; fallback content below -->
+                <div class="kpi"><span class="kpi-name">Monthly revenue</span><strong>AED 824k</strong><span class="chip chip-watch">Watch · 92%</span></div>
+                <div class="kpi"><span class="kpi-name">New customers</span><strong>38</strong><span class="chip chip-good">On track · 109%</span></div>
+                <div class="kpi"><span class="kpi-name">Win rate</span><strong>24%</strong><span class="chip chip-bad">Off track · 80%</span></div>
+              </div>
+              <div class="demo-chart">
+                <div class="chart-head">
+                  <span id="chart-label">Monthly revenue, last 12 months</span>
+                  <span class="legend"><i class="lg-actual"></i>Actual <i class="lg-target"></i>Target</span>
+                </div>
+                <svg id="demo-svg" viewBox="0 0 520 170" preserveAspectRatio="none" role="img" aria-label="Line chart of the selected KPI against its target">
+                  <defs>
+                    <linearGradient id="area-grad" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0" stop-color="#3ee0c0" stop-opacity=".35"/>
+                      <stop offset="1" stop-color="#3ee0c0" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="line-grad" x1="0" x2="1">
+                      <stop offset="0" stop-color="#7cf3d5"/>
+                      <stop offset="1" stop-color="#bdf477"/>
+                    </linearGradient>
+                  </defs>
+                  <g class="grid-lines"><path d="M0 42H520M0 85H520M0 128H520"/></g>
+                  <path id="demo-area" fill="url(#area-grad)" d=""/>
+                  <path id="demo-target" class="target-line" d=""/>
+                  <path id="demo-line" class="actual-line" d=""/>
+                  <line id="demo-cross" class="crosshair" x1="0" x2="0" y1="0" y2="170"/>
+                  <circle id="demo-dot" class="hover-dot" r="5" cx="-20" cy="-20"/>
+                </svg>
+                <div class="chart-tip" id="chart-tip" hidden></div>
+                <div class="chart-months" aria-hidden="true"><span>Dec</span><span>Mar</span><span>Jun</span><span>Sep</span><span>Nov</span></div>
+              </div>
+              <div class="demo-ai">
+                <span class="ai-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z"/></svg></span>
+                <div>
+                  <span class="ai-label">AI explanation <small>(sample)</small></span>
+                  <p id="demo-ai-text">Revenue is 8% below target. Most of the gap comes from the 3 largest accounts renewing late; new customers are ahead of plan, so the month can still close near target.</p>
+                </div>
+              </div>
+            </div>
+            <div class="float-card float-a" aria-hidden="true">
+              <span class="fc-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-3 3 2 5-6"/></svg></span>
+              <span><small>Forecast for December</small><strong>On track</strong></span>
+            </div>
+            <div class="float-card float-b" aria-hidden="true">
+              <span class="fc-icon fc-amber"><svg viewBox="0 0 24 24"><path d="M12 8v5m0 3.5v.5M10.3 3.8 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/></svg></span>
+              <span><small>2 KPIs need a look</small><strong>Before Thursday</strong></span>
+            </div>
+          </div>
+        </div>
+        <p class="wrap demo-hint">Click the departments and hover the chart. All figures are made up.</p>
+      </section>
+
+      <!-- ============ STATS STRIP ============ -->
+      <section class="strip" aria-label="KPI Pilot at a glance">
+        <div class="wrap strip-inner">
+          <div class="stat reveal"><strong><span class="count" data-to="30">30</span> min</strong><span>free demo, no obligation</span></div>
+          <div class="stat reveal"><strong>AED <span class="count" data-to="199">199</span></strong><span>per month to start</span></div>
+          <div class="stat reveal"><strong><span class="count" data-to="20">20</span> AI answers</strong><span>a month, even on Starter</span></div>
+          <div class="stat reveal"><strong><span class="count" data-to="4">4</span> roles</strong><span>admin, manager, analyst, employee</span></div>
+        </div>
+      </section>
+
+      <!-- ============ VIDEO TOUR ============ -->
+      <section class="section video-section" id="tour" aria-labelledby="tour-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">See it in under 90 seconds</p>
+            <h2 id="tour-title">From an Excel file to a board report, start to finish.</h2>
+            <p>A quick look at KPI Pilot with a sample company: import, dashboard, KPIs at risk, suggested actions and a PowerPoint report.</p>
+          </div>
+          <div class="video-frame reveal">
+            <!-- Drop the finished tour at web/static/assets/landing/kpi-pilot-tour.mp4 -->
+            <video id="tour-video" controls playsinline preload="none" poster="assets/landing/app-overview.png" hidden>
+              <source src="assets/landing/kpi-pilot-tour.mp4" type="video/mp4">
+            </video>
+            <button class="video-poster" id="tour-play" type="button" aria-label="Play the 80-second tour video">
+              <img src="assets/landing/app-overview.png" width="2000" height="1250" loading="lazy" alt="">
+              <span class="video-shade" aria-hidden="true"></span>
+              <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="video-label"><strong>Watch the tour</strong><small>No sound needed · 1:19</small></span>
+            </button>
+            <p class="video-missing" id="tour-missing" role="status" hidden>The tour video is almost ready. Meanwhile, try the live demo at the top of the page.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REAL PRODUCT ============ -->
+      <section class="section" id="product" aria-labelledby="product-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">The real app, not a mockup</p>
+            <h2 id="product-title">What you see here is what your team gets.</h2>
+            <p>This is a real screenshot of the KPI Pilot workspace, shown with a made-up sample company. Same colours, same screens, same numbers you will see after you sign up.</p>
+          </div>
+          <div class="browser reveal tilt" data-tilt="2">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="url">KPI Pilot · Overview</span>
+            </div>
+            <img src="assets/landing/app-overview.png" width="2000" height="1250" loading="lazy" alt="KPI Pilot workspace overview with KPI cards for revenue, retention, margin and delivery, a revenue trend chart against target, and the AI policy panel. Sample company Northstar Demo.">
+            <div class="hotspot hs-1" tabindex="0"><span class="hs-dot"></span><span class="hs-tip">Every KPI shows its change at a glance</span></div>
+            <div class="hotspot hs-2" tabindex="0"><span class="hs-dot"></span><span class="hs-tip">Trend against target, month by month</span></div>
+            <div class="hotspot hs-3" tabindex="0"><span class="hs-dot"></span><span class="hs-tip">You decide if and where AI runs</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FEATURES ============ -->
+      <section class="section section-soft" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Everything in one place</p>
+            <h2 id="features-title">Stop chasing spreadsheets. Start running the business.</h2>
+          </div>
+          <div class="feature-grid">
+            <article class="feature reveal spot">
+              <span class="f-icon"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg></span>
+              <h3>Excel import that checks itself</h3>
+              <p>Upload the sheet your team already fills in. KPI Pilot spots missing months, wrong units and duplicates before anything is saved.</p>
+            </article>
+            <article class="feature reveal spot">
+              <span class="f-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <h3>A live scorecard with targets</h3>
+              <p>Every KPI is scored against its target, including "lower is better" ones like delivery time, so on track, watch and off track mean the same thing for everyone.</p>
+            </article>
+            <article class="feature reveal spot">
+              <span class="f-icon"><svg viewBox="0 0 24 24"><path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z"/><path d="M19 17v4m-2-2h4"/></svg></span>
+              <h3>AI that explains, in plain English</h3>
+              <p>Ask why a number moved and get a short answer you can paste into an email. AI is off until you switch it on, and you choose the provider.</p>
+            </article>
+            <article class="feature reveal spot">
+              <span class="f-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16"/><path d="m7 14 4-4 3 3 6-6" stroke-dasharray="2 0"/><path d="M15 7h5v5" /></svg></span>
+              <h3>Forecasts you can trust</h3>
+              <p>With 12 months or more of history, see where each KPI is heading and the likely range, tested against your own past data first.</p>
+            </article>
+            <article class="feature reveal spot">
+              <span class="f-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.6M18 19a5 5 0 0 0-2.5-4.3"/></svg></span>
+              <h3>Departments and roles</h3>
+              <p>Sales sees sales, finance sees finance, the CEO sees everything. Admins, managers, analysts and employees each get the right view.</p>
+            </article>
+            <article class="feature reveal spot">
+              <span class="f-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span>
+              <h3>Board reports in one click</h3>
+              <p>Download a clean PDF or Excel report for the monthly meeting, with English and Arabic KPI names shown correctly.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SPLIT: SPREADSHEET TO SCORECARD ============ -->
+      <section class="section" aria-labelledby="split-title">
+        <div class="wrap split">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Powerful, but simple</p>
+            <h2 id="split-title">From messy spreadsheet to clear scorecard in minutes.</h2>
+            <p>Most teams track KPIs in five different files that nobody fully trusts. KPI Pilot reads them, checks them and turns them into one view the whole company agrees on.</p>
+            <ul class="ticks">
+              <li>Keeps a full history of every change, so you always know who updated what</li>
+              <li>Each company's data is kept separate and private</li>
+              <li>Runs in the browser. Nothing to install</li>
+            </ul>
+            <a class="btn btn-dark" href="#book">See it with your own file</a>
+          </div>
+          <div class="morph reveal" aria-label="Animation: spreadsheet cells turning into KPI cards" role="img">
+            <div class="sheet">
+              <div class="sheet-row head"><span>KPI</span><span>Oct</span><span>Nov</span><span>Target</span></div>
+              <div class="sheet-row"><span>Revenue</span><span>781</span><span>824</span><span>900</span></div>
+              <div class="sheet-row"><span>CSAT</span><span>85.9</span><span>87.2</span><span>90</span></div>
+              <div class="sheet-row"><span>On-time %</span><span>93.1</span><span>94.8</span><span>95</span></div>
+              <div class="sheet-row"><span>Resp. time</span><span>3.6h</span><span>3.1h</span><span>4h</span></div>
+            </div>
+            <div class="morph-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
+            <div class="cards">
+              <div class="mini-card"><small>Revenue</small><strong>AED 824k</strong><span class="bar"><i style="--w:92%"></i></span><em class="chip chip-watch">92%</em></div>
+              <div class="mini-card"><small>CSAT</small><strong>87.2</strong><span class="bar"><i style="--w:97%"></i></span><em class="chip chip-watch">97%</em></div>
+              <div class="mini-card"><small>On-time</small><strong>94.8%</strong><span class="bar"><i style="--w:99%"></i></span><em class="chip chip-watch">99.8%</em></div>
+              <div class="mini-card"><small>Response</small><strong>3.1 h</strong><span class="bar"><i style="--w:100%"></i></span><em class="chip chip-good">129%</em></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOW IT WORKS ============ -->
+      <section class="section section-dark" id="how" aria-labelledby="how-title">
+        <div class="hero-glow glow-2" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow eyebrow-light">How it works</p>
+            <h2 id="how-title">Up and running before your next coffee.</h2>
+          </div>
+          <ol class="steps" id="steps">
+            <li class="step reveal">
+              <span class="step-num">1</span>
+              <h3>See it, then choose a plan</h3>
+              <p>Book a demo to see it with your own numbers, or choose a plan and get your private workspace straight away.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">2</span>
+              <h3>Bring in your KPIs</h3>
+              <p>Upload your Excel sheet or add KPIs by hand. Set a target and whether higher or lower is better.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">3</span>
+              <h3>Invite the team and decide</h3>
+              <p>Give each department its view. Everyone sees what is on track and what needs attention, every day.</p>
+            </li>
+          </ol>
+          <div class="steps-track" aria-hidden="true"><i id="steps-fill"></i></div>
+        </div>
+      </section>
+
+      <!-- ============ WHO IT'S FOR ============ -->
+      <section class="section" aria-labelledby="who-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Who it is for</p>
+            <h2 id="who-title">One scorecard. Every seat at the table.</h2>
+            <p>Example scenarios showing how different roles use KPI Pilot during a normal week.</p>
+          </div>
+          <div class="who-grid">
+            <article class="who reveal tilt" data-tilt="5">
+              <span class="who-tag">Founder or CEO</span>
+              <h3>"Which three numbers should I worry about?"</h3>
+              <p>Opens KPI Pilot on Sunday evening, sees two KPIs on watch, reads the AI explanation and walks into Monday's meeting with the answer.</p>
+              <span class="who-foot">Example scenario</span>
+            </article>
+            <article class="who reveal tilt" data-tilt="5">
+              <span class="who-tag">Operations manager</span>
+              <h3>"Are we still hitting delivery targets?"</h3>
+              <p>Checks delivery time and on-time rate for the week, spots a slow route early and fixes it before it shows up in the monthly report.</p>
+              <span class="who-foot">Example scenario</span>
+            </article>
+            <article class="who reveal tilt" data-tilt="5">
+              <span class="who-tag">Finance lead</span>
+              <h3>"Can I stop building the board pack by hand?"</h3>
+              <p>Uploads the month's Excel file, checks the flagged cells, and downloads the board report as a PDF in one click.</p>
+              <span class="who-foot">Example scenario</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SECURITY ============ -->
+      <section class="section section-dark security" id="security" aria-labelledby="security-title">
+        <div class="hero-glow glow-sec" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow eyebrow-light">Security</p>
+            <h2 id="security-title">Your data stays yours. Full stop.</h2>
+            <p class="sec-sub">KPI numbers say a lot about a business. KPI Pilot was designed so that no other company, no stranger and no AI model gets to see yours.</p>
+          </div>
+
+          <div class="sec-split">
+            <div class="vault reveal" role="img" aria-label="Diagram: three companies, each in its own sealed compartment. A request from one company to read another company's data is blocked.">
+              <div class="vault-head"><span class="pulse-dot" aria-hidden="true"></span>Database isolation, live</div>
+              <div class="vault-row">
+                <div class="vault-cell vc-you"><span class="vc-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><strong>Your company</strong><small>Only your team</small></div>
+                <div class="vault-wall" aria-hidden="true"></div>
+                <div class="vault-cell"><span class="vc-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><strong>Company B</strong><small>Sealed</small></div>
+                <div class="vault-wall" aria-hidden="true"></div>
+                <div class="vault-cell"><span class="vc-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><strong>Company C</strong><small>Sealed</small></div>
+              </div>
+              <div class="vault-probe" aria-hidden="true">
+                <span class="probe-line"></span>
+                <span class="probe-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>Access denied</span>
+              </div>
+              <p class="vault-note">Every request is checked against the company it belongs to inside the database itself, so even a bug in the app cannot show you someone else's numbers.</p>
+            </div>
+
+            <ul class="sec-grid">
+              <li class="sec-card reveal">
+                <span class="sec-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg></span>
+                <div><h3>Walled off at the database <em class="badge-live">Live</em></h3><p>Each company's data is kept apart by the database, not just by the app.</p></div>
+              </li>
+              <li class="sec-card reveal">
+                <span class="sec-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M17 8.5v3m0 0v3m0-3h3m-3 0h-3"/></svg></span>
+                <div><h3>Role-based access <em class="badge-live">Live</em></h3><p>Admins, managers, analysts and employees only see what their role allows.</p></div>
+              </li>
+              <li class="sec-card reveal">
+                <span class="sec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <div><h3>Full audit trail <em class="badge-live">Live</em></h3><p>Changes, imports, role updates and AI requests are recorded with who did what, and when.</p></div>
+              </li>
+              <li class="sec-card reveal">
+                <span class="sec-icon"><svg viewBox="0 0 24 24"><path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z"/></svg></span>
+                <div><h3>AI on your terms <em class="badge-live">Live</em></h3><p>Off until an admin turns it on. It only receives calculated summary figures, never your files, and every number in an answer is checked against your data.</p></div>
+              </li>
+              <li class="sec-card reveal">
+                <span class="sec-icon"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg></span>
+                <div><h3>Excel files checked first <em class="badge-live">Live</em></h3><p>Uploads are read, checked and shown to you before anything is saved, with size limits on every import.</p></div>
+              </li>
+              <li class="sec-card reveal">
+                <span class="sec-icon"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg></span>
+                <div><h3>Encrypted connections <em class="badge-live">Built in</em></h3><p>The live service only runs over HTTPS, with an encrypted, verified link to the database.</p></div>
+              </li>
+              <li class="sec-card reveal">
+                <span class="sec-icon"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18h3M9.5 9.5l1.8 1.8 3.2-3.3"/></svg></span>
+                <div><h3>Two-step sign-in <em class="badge-live">Live</em></h3><p>A code from a phone app on top of your password. Always on for admins, and admins can require it for everyone. Repeated failed sign-ins are blocked.</p></div>
+              </li>
+              <li class="sec-card reveal">
+                <span class="sec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+                <div><h3>UAE hosting and outside testing <em class="badge-soon">Planned for launch</em></h3><p>Data hosted in a UAE region with encrypted storage and backups, and an independent security test before launch.</p></div>
+              </li>
+            </ul>
+          </div>
+          <p class="sec-foot reveal">"Live" means it works in KPI Pilot today. Items marked "Planned" are not finished yet; we will update this page when they are.</p>
+        </div>
+      </section>
+
+      <!-- ============ PRICING ============ -->      <section class="section section-soft" id="pricing" aria-labelledby="pricing-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Pricing</p>
+            <h2 id="pricing-title">Simple prices in AED. No surprises.</h2>
+          </div>
+
+          <div class="pricing-controls reveal">
+            <div class="billing-toggle" role="group" aria-label="Billing period">
+              <button type="button" class="bt-opt" data-period="monthly" aria-pressed="true">Monthly</button>
+              <button type="button" class="bt-opt" data-period="annual" aria-pressed="false">Yearly <span class="save">2 months free</span></button>
+              <span class="bt-thumb" aria-hidden="true"></span>
+            </div>
+            <div class="finder">
+              <label for="team-size">How many people will use it? <output id="team-out" for="team-size">20</output></label>
+              <input id="team-size" type="range" min="1" max="150" value="20" step="1">
+              <span class="finder-hint" id="finder-hint">We suggest <b>Growth</b> for your team.</span>
+            </div>
+          </div>
+
+          <div class="plans">
+            <article class="plan reveal" data-plan="starter">
+              <h3>Starter</h3>
+              <p class="plan-sum">For a small team tracking its main KPIs.</p>
+              <p class="price"><span class="cur">AED</span><span class="amt" data-monthly="199" data-annual="166">199</span><span class="per">/ month</span></p>
+              <p class="billed" data-monthly-text="Billed monthly, excl. VAT" data-annual-text="AED 1,990 billed yearly, excl. VAT">Billed monthly, excl. VAT</p>
+              <a class="btn btn-outline" href="#book">Choose Starter</a>
+              <ul>
+                <li>Up to 40 KPIs</li>
+                <li>Up to 10 people</li>
+                <li>20 AI explanations a month</li>
+                <li>Excel import, reports and departments</li>
+              </ul>
+            </article>
+            <article class="plan plan-featured reveal" data-plan="growth">
+              <span class="plan-flag">Most popular</span>
+              <h3>Growth</h3>
+              <p class="plan-sum">Departments, Excel import, reports and unlimited AI explanations.</p>
+              <p class="price"><span class="cur">AED</span><span class="amt" data-monthly="499" data-annual="416">499</span><span class="per">/ month</span></p>
+              <p class="billed" data-monthly-text="Billed monthly, excl. VAT" data-annual-text="AED 4,990 billed yearly, excl. VAT">Billed monthly, excl. VAT</p>
+              <a class="btn btn-primary" href="#book">Choose Growth</a>
+              <ul>
+                <li>Up to 150 KPIs</li>
+                <li>Up to 30 people</li>
+                <li>Unlimited AI explanations</li>
+                <li>Forecasts and benchmarks</li>
+              </ul>
+            </article>
+            <article class="plan reveal" data-plan="business">
+              <h3>Business</h3>
+              <p class="plan-sum">For companies up to about 100 staff, with unlimited KPIs.</p>
+              <p class="price"><span class="cur">AED</span><span class="amt" data-monthly="999" data-annual="833">999</span><span class="per">/ month</span></p>
+              <p class="billed" data-monthly-text="Billed monthly, excl. VAT" data-annual-text="AED 9,990 billed yearly, excl. VAT">Billed monthly, excl. VAT</p>
+              <a class="btn btn-outline" href="#book">Choose Business</a>
+              <ul>
+                <li>Unlimited KPIs</li>
+                <li>Up to 100 people</li>
+                <li>Everything in Growth</li>
+                <li>Best for 30 to 100 staff</li>
+              </ul>
+            </article>
+            <article class="plan reveal" data-plan="enterprise">
+              <h3>Enterprise</h3>
+              <p class="plan-sum">Custom limits, invoicing and onboarding.</p>
+              <p class="price"><span class="cur">From AED</span><span class="amt amt-fixed">2,500</span><span class="per">/ month</span></p>
+              <p class="billed">Priced for your company</p>
+              <a class="btn btn-outline" href="#book" data-size="100+">Book a call</a>
+              <ul>
+                <li>No KPI or user limits</li>
+                <li>Invoice billing</li>
+                <li>Guided onboarding</li>
+                <li>Help moving your history in</li>
+              </ul>
+            </article>
+          </div>
+          <p class="pricing-note">Not sure which plan fits? <a href="#book">Book a free demo</a> and we will help you choose. All prices are per company, not per user, and exclude 5% VAT.</p>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq-wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Questions</p>
+            <h2 id="faq-title">Good questions, straight answers.</h2>
+          </div>
+          <div class="faq">
+            <details class="reveal" open>
+              <summary>Do I need to change how my team works?</summary>
+              <div class="faq-body"><p>No. Keep filling in the Excel sheet you already use and upload it, or let people enter numbers directly in KPI Pilot. Either way the scorecard updates.</p></div>
+            </details>
+            <details class="reveal">
+              <summary>Is our data safe?</summary>
+              <div class="faq-body"><p>Each company has its own private workspace, and the database itself keeps companies apart, so one company can never read another's numbers. People only see what their role allows, and changes are recorded in an audit trail. <a href="#security">See how security works</a>.</p></div>
+            </details>
+            <details class="reveal">
+              <summary>Does the AI read our data?</summary>
+              <div class="faq-body"><p>Only if you turn it on. AI is off for every new workspace. An admin chooses whether to use it and which provider, and can switch it off again at any time. When it is on, it receives only calculated summary figures for the question asked, never your Excel files or personal details.</p></div>
+            </details>
+            <details class="reveal">
+              <summary>Where will our data be stored?</summary>
+              <div class="faq-body"><p>KPI Pilot is getting ready for launch, and we plan to host customer data in a UAE data centre region, with encrypted storage and backups. We will confirm the exact location before you sign up.</p></div>
+            </details>
+            <details class="reveal">
+              <summary>Do you have ISO 27001 or SOC 2?</summary>
+              <div class="faq-body"><p>Not yet, and we will not claim it until we do. Before launch, an independent security firm will test KPI Pilot, and you can ask us for a summary of the results.</p></div>
+            </details>
+            <details class="reveal">
+              <summary>Does it support Arabic?</summary>
+              <div class="faq-body"><p>Yes for KPI names and reports: Arabic text shows correctly in PDF and Excel reports. A full Arabic interface is on the way.</p></div>
+            </details>
+            <details class="reveal">
+              <summary>Can we try it before we buy?</summary>
+              <div class="faq-body"><p>Yes. <a href="#book">Book a free 30-minute demo</a> and we will walk you through KPI Pilot, with your own Excel file if you like. You can also click around the live demo at the top of this page any time.</p></div>
+            </details>
+            <details class="reveal">
+              <summary>What happens if we cancel?</summary>
+              <div class="faq-body"><p>Your workspace and data are kept and you can still read them. Adding new data pauses until a plan is active again, so nothing is lost.</p></div>
+            </details>
+            <details class="reveal">
+              <summary>Can I change plans later?</summary>
+              <div class="faq-body"><p>Yes. Move up or down whenever your team or KPI list changes.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BOOK A DEMO ============ -->
+      <section class="cta book" id="book" aria-labelledby="book-title">
+        <div class="hero-glow glow-3" aria-hidden="true"></div>
+        <div class="wrap book-inner">
+          <div class="book-copy reveal">
+            <p class="eyebrow eyebrow-light">Book a demo</p>
+            <h2 id="book-title">Your next board meeting could take ten minutes.</h2>
+            <p>Book a free 30-minute demo. Bring one Excel file and see it turn into a scorecard your whole team understands.</p>
+            <ul class="book-points">
+              <li>Online, or at your office in the UAE</li>
+              <li>We use your own file, or our sample company</li>
+              <li>Help choosing the right plan, no obligation</li>
+            </ul>
+          </div>
+          <form class="book-form reveal" id="book-form" novalidate>
+            <div class="bf-row">
+              <label>Your name<input name="name" autocomplete="name" required minlength="2" maxlength="120"></label>
+              <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            </div>
+            <div class="bf-row">
+              <label>Company<input name="company" autocomplete="organization" required minlength="2" maxlength="160"></label>
+              <label>Company size
+                <select name="company_size" required>
+                  <option value="">Choose…</option>
+                  <option value="1-9">1 to 9 people</option>
+                  <option value="10-30">10 to 30 people</option>
+                  <option value="31-100">31 to 100 people</option>
+                  <option value="100+">More than 100</option>
+                </select>
+              </label>
+            </div>
+            <div class="bf-row">
+              <label><span>Phone <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+              <label><span>Best time for you <small>(optional)</small></span><input name="preferred_time" maxlength="120" placeholder="e.g. Tuesday morning"></label>
+            </div>
+            <label><span>What would you like to see? <small>(optional)</small></span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+            <label class="bf-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+            <button class="btn btn-primary btn-lg" type="submit">Book my demo</button>
+            <p class="bf-status" id="book-status" role="status" aria-live="polite"></p>
+            <p class="bf-small">We only use these details to reply to your demo request. Questions? <a href="mailto:sparkgrid.dev@gmail.com">sparkgrid.dev@gmail.com</a></p>
+          </form>
+        </div>
+      </section>    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="./" aria-label="KPI Pilot AI home">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="brand-name">kpi pilot<b>AI</b></span>
+          </a>
+          <p>KPI dashboards for growing UAE companies.</p>
+        </div>
+        <nav class="footer-cols" aria-label="Footer">
+          <div><h4>Product</h4><a href="#features">Features</a><a href="#security">Security</a><a href="#pricing">Pricing</a></div>
+          <div><h4>Get started</h4><a href="#book">Book a demo</a><a href="#faq">FAQ</a></div>        </nav>
+      </div>
+      <div class="wrap footer-base">
+        <span>© 2026 KPI Pilot AI. All dashboard figures on this page are made up.</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
