@@ -389,23 +389,35 @@
         ? Promise.resolve({ ok: false, status: 0, data: {} })
         : f.website.value.trim() !== ""
         ? Promise.resolve({ ok: true, status: 200, data: { success: "true" } })
-        : fetch(BOOK_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) })
+        : fetch(BOOK_ENDPOINT, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) })
             .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok && String(d.success) === "true", status: r.status, data: d }; }); });
+      /* The email service can take a minute to answer. Thank the visitor when it succeeds,
+         or after 8 seconds with no answer, whichever comes first (keepalive lets the request finish). */
+      var thanked = false;
+      function showThanks() {
+        if (thanked) return;
+        thanked = true;
+        clearTimeout(waitTimer);
+        bookForm.classList.add("done");
+        var done = document.createElement("div"); done.className = "bf-done"; done.setAttribute("role", "status");
+        var tick = document.createElement("span"); tick.textContent = "✓"; tick.setAttribute("aria-hidden", "true");
+        var h = document.createElement("h3"); h.textContent = "Thank you, your demo request is in.";
+        var p = document.createElement("p"); p.textContent = "We will get back to you within one working day to agree a time.";
+        done.appendChild(tick); done.appendChild(h); done.appendChild(p);
+        bookForm.replaceChildren(done);
+      }
+      var waitTimer = setTimeout(showThanks, 8000);
       sending
         .then(function (res) {
           if (!res.ok) {
             var msg = "Something went wrong. Please try again in a moment.";
             throw new Error(msg);
           }
-          bookForm.classList.add("done");
-          var done = document.createElement("div"); done.className = "bf-done"; done.setAttribute("role", "status");
-          var tick = document.createElement("span"); tick.textContent = "✓"; tick.setAttribute("aria-hidden", "true");
-          var h = document.createElement("h3"); h.textContent = "Thank you, your demo request is in.";
-          var p = document.createElement("p"); p.textContent = "We will get back to you within one working day to agree a time.";
-          done.appendChild(tick); done.appendChild(h); done.appendChild(p);
-          bookForm.replaceChildren(done);
+          showThanks();
         })
         .catch(function (err) {
+          if (thanked) return;
+          clearTimeout(waitTimer);
           button.disabled = false;
           bookStatus.className = "bf-status err";
           bookStatus.textContent = err && err.message ? err.message : "Something went wrong. Please try again in a moment.";
